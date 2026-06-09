@@ -52,10 +52,10 @@ projectblue/
 ├── validation_ST1.html
 ├── logo.png
 ├── bgg.jpg
-└── [a–n, q–t].jpeg   (photo assets)
+└── .jpeg   (photo assets)
 ```
 
 ## Notes
 
-- Pages linking to other team members' work (AIS, Profile, Feedback, Team, Sitemap) will show broken links as those files are not included in this repo
-- Images are included as they were sourced by the team for the project
+- Pages linking to other team members' work (AIS, Profile, Feedback, Team, Sitemap) will show broken links as those files are not included in this repo.
+- Images are not included in this repository to keep the repo lightweight. To preview the site locally, add your own images to the root folder and match the filenames referenced in the HTML.
