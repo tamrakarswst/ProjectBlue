@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Validation Page  | ProjectBlue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', Arial, sans-serif;
+      font-size: 15px;
+      color: #2c3e50;
+      background-color: #f4f6f8;
+      line-height: 1.75;
+    }
+    .val-header {
+      background-color: #1b2e4d;
+      color: white;
+      padding: 32px 40px;
+      border-bottom: 4px solid #1a9fd4;
+    }
+
+    .val-header h1 {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .val-header p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .val-header .badge {
+      display: inline-block;
+      background-color: #1a9fd4;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-top: 10px;
+    }
+    .val-layout {
+      display: flex;
+      max-width: 1200px;
+      margin: 36px auto;
+      padding: 0 24px;
+      gap: 32px;
+      align-items: flex-start;
+    }
+    .val-sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 24px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 20px;
+      border-top: 3px solid #1a9fd4;
+    }
+
+    .val-sidebar h4 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #8aaabf;
+      margin-bottom: 14px;
+    }
+
+    .val-sidebar ul { list-style: none; padding: 0; }
+    .val-sidebar ul li { margin-bottom: 4px; }
+
+    .val-sidebar ul li a {
+      display: block;
+      font-size: 0.84rem;
+      color: #4a637a;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border-left: 2px solid transparent;
+    }
+
+    .val-sidebar ul li a:hover {
+      background-color: #eaf6fb;
+      color: #1a9fd4;
+      border-left-color: #1a9fd4;
+    }
+    .val-main { flex: 1; }
+    .val-section {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      scroll-margin-top: 24px;
+    }
+
+    .val-section h2 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #1b2e4d;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #eaf6fb;
+      margin-bottom: 16px;
+    }
+
+    .val-section h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #304674;
+      margin: 20px 0 8px;
+    }
+
+    .val-section p {
+      font-size: 0.92rem;
+      color: #4a637a;
+      margin-bottom: 12px;
+      line-height: 1.8;
+    }
+    .page-link {
+      display: inline-block;
+      background-color: #1a9fd4;
+      color: white;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 4px;
+      margin-top: 8px;
+      margin-right: 8px;
+    }
+
+    .page-link:hover { background-color: #304674; color: white; }
+
+    .page-link.outline {
+      background-color: transparent;
+      color: #1a9fd4;
+      border: 2px solid #1a9fd4;
+    }
+
+    .page-link.outline:hover { background-color: #1a9fd4; color: white; }
+    .callout {
+      background-color: #eaf6fb;
+      border-left: 4px solid #1a9fd4;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 0.9rem;
+      color: #1a3a5c;
+    }
+    .go-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background-color: #1b2e4d;
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 44px;
+      font-size: 1.3rem;
+      text-decoration: none;
+      display: block;
+      z-index: 900;
+    }
+
+    .go-top:hover { background-color: #1a9fd4; color: white; }
+
+    @media (max-width: 860px) {
+      .val-layout  { flex-direction: column; }
+      .val-sidebar { width: 100%; position: static; }
+      .val-section { padding: 22px 20px; }
+      .val-header  { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="home.html" class="logo">
+      <img src="logo.png" alt="ProjectBlue logo">
+      <span class="logo-text">ProjectBlue</span>
+    </a>
+    <ul class="nav-links" role="navigation" aria-label="Main navigation">
+      <li><a href="home.html" aria-current="page">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="ais.html">AIS</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="sitemap.html">Sitemap</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="val-header">
+  <h1>Validation Page &mdash; Swosti Tamrakar</h1>
+  
+  <span class="badge">W3C HTML Validation Evidence | Web Design &amp; Development</span>
+</div>
+
+<div class="val-layout">
+
+  <aside class="val-sidebar" aria-label="Validation page contents">
+    <h4>Contents</h4>
+    <ul>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#home-validation">1. Home Page</a></li>
+      <li><a href="#gallery-validation">2. Gallery Page</a></li>
+      <li><a href="#content-validation">3. Content Page</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+    </ul>
+  </aside>
+
+  <main class="val-main">
+
+    <section class="val-section" id="intro">
+      <h2>Introduction</h2>
+      <p>
+        This page provides evidence that all web pages I personally implemented for the Project Blue website
+        have been validated using the W3C Markup Validation Service. Validation confirms that the HTML in each
+        page follows web standards and contains no errors.
+      </p>
+      <p>
+        The pages validated on this page are the three pages I was responsible for building as lead developer:
+      </p>
+      <ul style="padding-left:20px; margin-bottom:14px;">
+        <li style="font-size:0.92rem; color:#4a637a; margin-bottom:6px;"><strong>home.html</strong> — The website Home Page</li>
+        <li style="font-size:0.92rem; color:#4a637a; margin-bottom:6px;"><strong>gallery.html</strong> — The Gallery Page</li>
+        <li style="font-size:0.92rem; color:#4a637a; margin-bottom:6px;"><strong>content_ST1.html</strong> — My individual Content Page</li>
+      </ul>
+      <p>
+        The Page Editor and this Validation Page are excluded from validation as specified in the coursework brief.
+      </p>
+      <div class="callout">
+        All validation was carried out using the W3C Markup Validation Service at
+        <a href="https://validator.w3.org/" target="_blank">https://validator.w3.org/</a>
+        using the "Validate by Direct Input" method.
+      </div>
+    </section>
+
+    <section class="val-section" id="home-validation">
+      <h2>1. Home Page &mdash; home.html</h2>
+
+      <p>
+        The Home Page contains the hero section, statistics bar, three mission cards, and the interactive
+        content gallery tiles. The page uses embedded CSS within a <code>&lt;style&gt;</code> block and
+        links to the global <code>style.css</code> file.
+      </p>
+
+      <a href="home.html" target="_blank" class="page-link">View Live Page</a>
+      <a href="pageEditor_ST1.html#home" class="page-link outline">Page Editor Section</a>
+
+      <h3>Validation Screenshot</h3>
+
+      <img src="screenshot_home.png" alt="W3C validation result for home.html showing no errors"
+            style="width:100%; border-radius:8px; border:1px solid #d4edf7;">
+
+      <p>
+        <strong>Result:</strong>Initially flagged 3 errors, all corrected. Page now passes with no errors.
+      </p>
+    </section>
+    <section class="val-section" id="gallery-validation">
+      <h2>2. Gallery Page &mdash; gallery.html</h2>
+
+      <p>
+        The Gallery Page contains six thumbnail cards with a JavaScript-driven modal, colour and font
+        customisation controls, and embedded CSS. The page uses both embedded CSS and links to the global
+        stylesheet.
+      </p>
+
+      <a href="gallery.html" target="_blank" class="page-link">View Live Page</a>
+      <a href="pageEditor_ST1.html#gallery" class="page-link outline">Page Editor Section</a>
+
+      <h3>Validation Screenshot</h3>
+      <img src="Screenshot_gallery.png" alt="W3C validation result for home.html showing no errors"
+            style="width:100%; border-radius:8px; border:1px solid #d4edf7;">
+
+      <p>
+        <strong>Result:</strong>Initially flagged 5 errors, all corrected. Page now passes with no errors.
+      </p>
+    </section>
+
+    <section class="val-section" id="content-validation">
+      <h2>3. Content Page &mdash; content_ST1.html</h2>
+
+      <p>
+        The Content Page contains six internal sections with anchor navigation, a sticky sidebar, four images
+        with alt text, stat boxes, a pull quote, and a CSS-only Go to Top button.
+      </p>
+
+      <a href="content_ST1.html" target="_blank" class="page-link">View Live Page</a>
+      <a href="pageEditor_ST1.html#content" class="page-link outline">Page Editor Section</a>
+
+      <h3>Validation Screenshot</h3>
+      <img src="Screenshot_content_ST1.png" alt="W3C validation result for home.html showing no errors"
+            style="width:100%; border-radius:8px; border:1px solid #d4edf7;">
+
+      <p>
+        <strong>Result:</strong>Initially flagged 3 errors and 1 warning, all corrected. Page now passes with no errors.
+      </p>
+    </section>
+    <section class="val-section" id="reflection">
+      <h2>Reflection on Validation</h2>
+
+      <h3>Errors Encountered</h3>
+      <p>
+        Across all three pages, the validator flagged a number of errors before the final screenshots were taken.<br><br>
+        On home.html, the validator flagged role="navigation" on a ul element, role="list" on the tile grid div with 
+        anchor tags as direct children, and footer headings skipping a level from h2 to h4.<br><br>
+        On gallery.html, the modal image had an empty src attribute, the modal title heading was empty, an aria-label 
+        was placed on a plain div without a role, and the thumbnail card titles were using h3 directly after an h1 skipping a level.<br><br>
+        On content_ST1.html, the same role="navigation" issue was present, an aria-label appeared on a stat div without a role, the 
+        sidebar heading jumped from h1 directly to h4, and the validator warned that an article element lacked a heading.
+      </p>
+
+      <h3>How They Were Resolved</h3>
+      <p>
+        On home.html, I removed the role="navigation" from the ul since the parent nav already provides that role. I removed the 
+        role="list" and role="listitem" attributes from the tile grid. I also changed the footer h4 headings to h3 to fix the hierarchy.<br><br>
+        On gallery.html, I changed the empty src="" to src="#" as a valid placeholder since JavaScript replaces it when the modal opens. I 
+        added a non-breaking space to the empty heading. I added role="group" to the modal controls div to make the aria-label valid. I 
+        changed all six thumbnail titles from h3 to h2 to fix the heading hierarchy.<br><br>
+        On content_ST1.html, I removed the role="navigation" from the ul. I added role="region" to the stat div to make the aria-label valid. 
+        I changed the sidebar h4 to a p element with the same styling. I changed the article element to a div to resolve the heading warning.
+      </p>
+
+      <h3>What I Learned</h3>
+      <p>
+        Running my pages through the W3C validator taught me the importance of writing clean, well-structured HTML
+        from the start. Small mistakes such as unclosed tags or missing attributes are easy to overlook when writing
+        code but become clear immediately in the validator output. I will use the validator earlier in the development
+        process in future projects rather than leaving it until the end, as fixing errors one at a time is much
+        easier than addressing multiple issues at once.
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<a href="#top" class="go-top" aria-label="Back to top" title="Back to top">&#8679;</a>
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <a href="home.html" class="logo">
+        <img src="logo.png" alt="Project Blue logo" style="width:38px;height:38px;">
+        <span class="logo-text">ProjectBlue</span>
+      </a>
+      <p>Project Blue is an independent student initiative raising awareness of the global clean water crisis. We document its impact, highlight solutions, and advocate for the communities most affected in support of UN SDG 6.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Navigation</h4>
+      <a href="home.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="ais.html">AIS</a>
+      <a href="profile.html">Profile</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="team.html">Team</a>
+      <a href="sitemap.html">Sitemap</a>
+    </div>
+
+    <div class="footer-section">
+      <h4>Team</h4>
+      <a href="pageEditor_ST1.html">Page Editor</a>
+      <a href="validation_ST1.html">Validation</a>
+      <a href="#accessibility" aria-label="Accessibility compliance statement">Accessibility</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>All Rights Reserved &copy; 2026 ProjectBlue</div>
+    <div>Swosti Tamrakar</div>
+    <div>Web Design &amp; Development</div>
+  </div>
+</footer>
+</body>
+</html>
